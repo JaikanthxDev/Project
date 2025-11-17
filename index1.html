@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Udemy Clone</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- CSS -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Gabarito', sans-serif;
+    }
+
+    /* Navbar */
+    .navbar {
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: solid black 1px;
+      gap: 10px;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      background-color: white;
+      z-index: 1000;
+    }
+
+    .navbar__s1__title {
+      color: #10b981;
+    }
+
+    .navbar__s2 {
+      padding: 10px;
+      border: solid black 1px;
+      border-radius: 30px;
+      width: 70%;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .navbar__s2 input {
+      border: none;
+      width: 100%;
+      font-size: 16px;
+    }
+
+    .navbar__s2 input:focus {
+      outline: none;
+    }
+
+    .navbar__s3 {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .navbar__s4 {
+      display: none;
+      cursor: pointer;
+    }
+
+    .show {
+      display: flex !important;
+      flex-direction: column;
+      background-color: white;
+      position: absolute;
+      top: 60px;
+      right: 10px;
+      border: solid black 1px;
+      padding: 10px;
+      z-index: 10;
+    }
+
+    /* Categories */
+    .categories {
+      display: flex;
+      padding: 10px;
+      border-bottom: solid black 1px;
+      justify-content: space-around;
+    }
+
+    .categories p {
+      background-color: #10b981;
+      color: white;
+      padding: 10px;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    .categories p:hover {
+      background-color: white;
+      color: #10b981;
+      border: solid #10b981 2px;
+      transition: 0.5s;
+    }
+
+    /* Sale Banner */
+    .sale-image img {
+      width: 100%;
+    }
+
+    /* Recommended */
+    .recommended {
+      padding: 10px;
+    }
+
+    .recommended__container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+
+    .course-card {
+      width: 280px;
+      transition: transform 0.3s ease;
+    }
+
+    .course-card img {
+      width: 100%;
+      height: 50%;
+    }
+
+    /* Topics */
+    .topics {
+      padding: 10px;
+    }
+
+    .topics__container {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .topics__container p {
+      border: solid gray 2px;
+      padding: 10px;
+      flex-grow: 1;
+      flex-basis: 25%;
+    }
+
+    /* Popular */
+    .popular {
+      padding: 10px;
+    }
+
+    .popular__container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 30px;
+      background-color: #10b981;
+      color: white;
+    }
+
+    .footer__one {
+      display: flex;
+      gap: 10px;
+    }
+
+    .footer__two {
+      margin: 20px;
+      align-items: center;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .footer__one p {
+      margin: 20px;
+    }
+
+    /* Responsive */
+    @media screen and (max-width: 600px) {
+      .categories {
+        display: none;
+      }
+
+      .navbar__s2,
+      .navbar__s3 {
+        display: none;
+      }
+
+      .navbar__s4 {
+        display: inline-block;
+      }
+
+      .course-card {
+        width: 45%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+
+    <div class="navbar__s1">
+      <h1 class="navbar__s1__title">Udemy</h1>
+    </div>
+
+    <div class="navbar__s2">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input placeholder="search for anything here. Tech, Business, Art...">
+    </div>
+
+    <div class="navbar__s3">
+      <p>Courses</p>
+      <div class="mylearning">
+        <p>My learning</p>
+      </div>
+      <i class="fa-solid fa-cart-shopping"></i>
+      <i class="fa-duotone fa-solid fa-bell"></i>
+      <i class="fa-duotone fa-solid fa-user-tie"></i>
+    </div>
+
+    <div class="navbar__s4">
+      <i class="fa-solid fa-bars"></i>
+    </div>
+  </div>
+
+  <!-- Categories -->
+  <div class="categories">
+    <p>Development</p>
+    <p>Business</p>
+    <p>IT & Software</p>
+    <p>Personal Development</p>
+    <p>Design</p>
+    <p>Marketing</p>
+  </div>
+
+  <!-- Sale Banner -->
+  <div class="sale-image">
+    <img src="Screenshot 2025-11-06 at 4.40.28 PM.png" alt="sale-image">
+  </div>
+
+  <!-- Recommended Section -->
+  <div class="recommended">
+    <h1 class="recommended__title">Recommended for you</h1>
+    <p>Pick the best fit</p>
+    <div class="recommended__container">
+      <div class="course-card">
+        <img src="download (1).jpeg" alt="">
+        <h3>2023 Python Data Visualisation Masterclass</h3>
+        <p>Col Steele</p>
+        <p>4.8 ⭐⭐⭐⭐⭐</p>
+        <p>₹449 <del>₹1999</del></p>
+      </div>
+
+      <div class="course-card">
+        <img src="download (2).jpeg"  alt="">
+        <h3>2023 Web Development Bootcamp</h3>
+        <p>Col Steele</p>
+        <p>4.9 ⭐⭐⭐⭐⭐</p>
+        <p>₹449 <del>₹1999</del></p>
+      </div>
+
+      <div class="course-card">
+        <img src="download (3).jpeg" alt="">
+        <h3>2023 Master UI/UX Designing with Figma</h3>
+        <p>Col Steele</p>
+        <p>4.9 ⭐⭐⭐⭐⭐</p>
+        <p>₹449 <del>₹1999</del></p>
+      </div>
+
+      <div class="course-card">
+        <img src="download (2).jpeg" alt="">
+        <h3>2023 Basic to Advance Programming with EMC</h3>
+        <p>Col Steele</p>
+        <p>3.9 ⭐⭐⭐⭐</p>
+        <p>₹449 <del>₹1999</del></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Topics -->
+  <div class="topics">
+    <h1 class="topics__title">Topics recommended for you</h1>
+    <div class="topics__container">
+      <p>Website</p>
+      <p>JavaScript</p>
+      <p>CSS</p>
+      <p>MongoDB</p>
+      <p>Azure</p>
+      <p>Docker</p>
+      <p>GitHub</p>
+      <p>React JS</p>
+      <p>AWS</p>
+    </div>
+  </div>
+
+  <!-- Popular Section -->
+  <div class="popular">
+    <h1 class="popular__title">Most Popular</h1>
+    <p class="popular__subtitle">Pick the best</p>
+    <div class="popular__container">
+      <div class="course-card">
+        <img src="download (1).jpeg" alt="">
+        <h3>2023 Python Data Visualisation Masterclass</h3>
+        <p>Col Steele</p>
+        <p>4.8 ⭐⭐⭐⭐⭐</p>
+        <p>₹449 <del>₹1999</del></p>
+      </div>
+
+      <div class="course-card">
+        <img src="download (2).jpeg" alt="">
+        <h3>2023 Web Development Bootcamp</h3>
+        <p>Col Steele</p>
+        <p>4.9 ⭐⭐⭐⭐⭐</p>
+        <p>₹449 <del>₹1999</del></p>
+      </div>
+
+      <div class="course-card">
+        <img src="download (3).jpeg" alt="">
+        <h3>2023 Master UI/UX Designing with Figma</h3>
+        <p>Col Steele</p>
+        <p>4.9 ⭐⭐⭐⭐⭐</p>
+        <p>₹449 <del>₹1999</del></p>
+      </div>
+
+      <div class="course-card">
+        <img src="download (2).jpeg" alt="">
+        <h3>2023 Basic to Advance Programming with EMC</h3>
+        <p>Col Steele</p>
+        <p>3.9 ⭐⭐⭐⭐</p>
+        <p>₹449 <del>₹1999</del></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footer__one">
+      <div class="footer__one__s1">
+        <p>Udemy Business</p>
+        <p>Teach on Udemy</p>
+        <p>Get the App</p>
+        <p>About Us</p>
+        <p>Contact Us</p>
+      </div>
+
+      <div class="footer__one__s2">
+        <p>Careers</p>
+        <p>Blog</p>
+        <p>Help and Support</p>
+        <p>Affiliate</p>
+        <p>Investors</p>
+      </div>
+    </div>
+
+    <div class="footer__two">
+      <h1>Udemy</h1>
+      <p>&copy; Udemy, Inc</p>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    // 🔍 Search bar alert
+    const searchInput = document.querySelector(".navbar__s2 input");
+    searchInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        alert(`You searched for: "${searchInput.value}"`);
+      }
+    });
+
+    // 📱 Mobile menu toggle
+    const menuIcon = document.querySelector(".navbar__s4 i");
+    const navSection2 = document.querySelector(".navbar__s2");
+    const navSection3 = document.querySelector(".navbar__s3");
+
+    menuIcon.addEventListener("click", () => {
+      navSection2.classList.toggle("show");
+      navSection3.classList.toggle("show");
+    });
+
+    // 🧠 My Learning log
+    const myLearning = document.querySelector(".mylearning");
+    myLearning.addEventListener("click", () => {
+      console.log("My Learning clicked!");
+    });
+
+    // 💫 Hover animation for course cards
+    const courseCards = document.querySelectorAll(".course-card");
+
+    courseCards.forEach(card => {
+      card.addEventListener("mouseenter", () => {
+        card.style.transform = "scale(1.05)";
+      });
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "scale(1)";
+      });
+    });
+  </script>
+
+</body>
+
+</html>

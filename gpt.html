@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Card Layout</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* ====== Reset & Base Styles ====== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #f5f8fa;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* ====== Navbar ====== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #007acc;
+  padding: 15px 30px;
+  color: white;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links li a:hover {
+  color: #ffeb3b;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.search-box input {
+  padding: 5px 10px;
+  border: none;
+  border-radius: 4px;
+}
+
+.search-box button {
+  background-color: #005f99;
+  border: none;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.search-box button:hover {
+  background-color: #004d80;
+}
+
+/* ====== Card Section ====== */
+.section-title {
+  text-align: center;
+  margin: 30px 0;
+  font-size: 1.8rem;
+  color: #007acc;
+}
+
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.card {
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card h3 {
+  margin: 15px 0 10px;
+  color: #007acc;
+}
+
+.card p {
+  font-size: 0.9rem;
+  padding: 0 15px;
+  color: #555;
+}
+
+.card button {
+  margin: 15px 0 20px;
+  background-color: #007acc;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.card button:hover {
+  background-color: #005f99;
+}
+
+/* ====== Footer ====== */
+.footer {
+  background-color: #007acc;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-top: 40px;
+}
+
+/* ====== Responsive Design ====== */
+
+/* Tablet View */
+@media (max-width: 992px) {
+  .card-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile View */
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .card-container {
+    grid-template-columns: 1fr;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">MyBrand</div>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Products</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <div class="search-box">
+      <input type="text" placeholder="Search...">
+      <button>🔍</button>
+    </div>
+  </nav>
+
+  <!-- Card Section -->
+  <section class="card-section">
+    <h2 class="section-title">Our Products</h2>
+    <div class="card-container">
+      <div class="card">
+        <img src="https://picsum.photos/300/200?1" alt="Product 1">
+        <h3>Product 1</h3>
+        <p>Lorem ipsum dolor sit amet consectetur.</p>
+        <button>View More</button>
+      </div>
+
+      <div class="card">
+        <img src="https://picsum.photos/300/200?2" alt="Product 2">
+        <h3>Product 2</h3>
+        <p>Lorem ipsum dolor sit amet consectetur.</p>
+        <button>Buy Now</button>
+      </div>
+
+      <div class="card">
+        <img src="https://picsum.photos/300/200?3" alt="Product 3">
+        <h3>Product 3</h3>
+        <p>Lorem ipsum dolor sit amet consectetur.</p>
+        <button>View More</button>
+      </div>
+
+      <div class="card">
+        <img src="https://picsum.photos/300/200?4" alt="Product 4">
+        <h3>Product 4</h3>
+        <p>Lorem ipsum dolor sit amet consectetur.</p>
+        <button>Buy Now</button>
+      </div>
+
+      <div class="card">
+        <img src="https://picsum.photos/300/200?5" alt="Product 5">
+        <h3>Product 5</h3>
+        <p>Lorem ipsum dolor sit amet consectetur.</p>
+        <button>View More</button>
+      </div>
+
+      <div class="card">
+        <img src="https://picsum.photos/300/200?6" alt="Product 6">
+        <h3>Product 6</h3>
+        <p>Lorem ipsum dolor sit amet consectetur.</p>
+        <button>Buy Now</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    © 2025 YourName | All Rights Reserved.
+  </footer>
+</body>
+</html>

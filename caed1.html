@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Gallery</title>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background-color: #f0f0f0;
+}
+
+.container {
+    max-width: 800px;
+    margin: auto;
+    background-color: white;
+    padding: 20px;
+    border: 3px solid #00aaff;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.header {
+    background-color: #333;
+    color: white;
+    padding: 10px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.title {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 250px;         /* Set a fixed height */
+    object-fit: cover;     
+    border: 2px solid #ccc;
+    border-radius: 5px;
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">Header</header>
+        <h2 class="title">Image Gallery</h2>
+        <div class="gallery">
+            <img src="ss1.jpg" alt="Image 1">
+            <img src="ss2.jpg"  alt="Image 2">
+            <img src="ss3.jpg" alt="Image 3">
+            <img src="ss4.jpg" alt="Image 4">
+            <img src="ss5.jpg" alt="Image 5">
+            <img src="sg6.jpg" alt="Image 6">
+            <img src="sg7.jpg" alt="Image 7">
+            <img src="sg8.jpg" alt="Image 8">
+            <img src="sg9.jpg" alt="Image 9">
+        </div>
+    </div>
+</body>
+</html

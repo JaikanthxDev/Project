@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="text" id="name">
+    <input type="text" id="age">
+    <button id="btn" onclick="postAPI()">submit</button>
+    <button id="dltbtn" onclick="deleteAPI()">Delete</button>
+    <button onclick="getAPI()">get</button>
+    <button onclick="putAPI()">put</button>
+    <p id="para"></p>
+    <div id="divs"></div>
+
+    <script>
+        function postAPI() {
+            let name = document.getElementById("name").value
+            let age = document.getElementById("age").value
+            let container = document.getElementById("divs")
+            // let para = document.getElementById("para")
+            // let para1 = document.getElementById("para1")
+            let para = document.createElement("p")
+            container.appendChild(para)
+            let alldata = { name, age }
+            fetch('https://jsonplaceholder.typicode.com/posts', {
+                method: 'POST',
+                headers: { "content-type": "Application/json" },
+                body: JSON.stringify(alldata)
+            })
+                .then(res => res.json())
+                // .then(data => [data].map(user => {
+                //     para.innerHTML = user.name;
+                //     para1.innerHTML = user.age;
+                // }))
+
+
+                .then(data => {
+                    para.innerHTML = `
+                    User: ${data.name} <br>
+                    Pass: ${data.age} <br>
+                `;
+                })
+                .catch(err => console.log(err))
+        }
+
+        function deleteAPI() {
+            fetch('https://jsonplaceholder.typicode.com/posts/1', {
+                method: 'DELETE'
+            })
+                .then(res => console.log("deleted"))
+        }
+        function getAPI() {
+            let para = document.getElementById("para")
+            fetch('https://jsonplaceholder.typicode.com/posts/1', {
+                method: 'GET'
+            })
+                .then(res => res.json())
+                .then(data => para.innerHTML = data.title)
+        }
+        function putAPI(){
+            let name = document.getElementById("name").value
+            let age = document.getElementById("age").value
+            let para = document.getElementById("para")
+            let alldata = { name, age }
+              fetch('https://jsonplaceholder.typicode.com/posts/1', {
+                method: 'PUT',
+                headers: { "content-type": "Application/json" },
+                body: JSON.stringify(alldata)
+            })
+                .then(res => res.json())
+                .then(data => {
+                    para.innerHTML = `
+                    User: ${data.name} <br>
+                    Pass: ${data.age} <br>
+                `;
+                })
+            
+        }
+    </script>
+</body>
+
+</html>
+
+    
